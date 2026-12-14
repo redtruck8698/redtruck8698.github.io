@@ -102,7 +102,7 @@ label.ck input{margin-top:4px;width:18px;height:18px;flex:none}
   <div class="hero-ch" id="heroCh"></div>
   <div class="dots"><span>🧩 논리</span><span>💬 언어</span><span>💗 공감</span><span>💡 창의</span><span>🧭 공간</span><span>⚡ 몸</span><span>🌙 성찰</span><span>🔥 관계</span></div>
   <input type="text" id="nm" maxlength="10" placeholder="닉네임을 먼저 적어 주세요 (예: 민지)" style="margin-bottom:10px"><button class="btn" id="go">빠른 테스트 시작 (3분 · 19문항)</button><button class="btn s" id="goFull" style="margin-top:8px">정밀 테스트 (9분 · 50문항)</button><div id="again"></div>
-  <div class="card mt"><b>이렇게 측정해요</b><ul><li><b>빠른 모드</b>: 평소 모습 8문항 + 상황 판단·반응 속도·두뇌 문제 11개</li><li><b>정밀 모드</b>: 평소 모습 24문항(그중 8개는 거꾸로 묻는 확인 문항) + 직접 풀어 보는 과제 26개(쉬움→어려움 두뇌 문제 12개 포함)</li><li>빠른 결과를 본 뒤 남은 문항만 이어서 정밀 모드로 바꿀 수 있어요</li><li>영역마다 '자기 응답 + 실제 수행'을 합쳐 점수를 냅니다</li></ul></div>
+  <div class="card mt"><b>이렇게 측정해요</b><ul><li><b>빠른 모드</b>: 평소 모습 8문항 + 상황 판단·반응 속도·두뇌 문제 11개</li><li><b>정밀 모드</b>: 평소 모습 24문항(그중 8개는 거꾸로 묻는 확인 문항) + 직접 풀어 보는 과제 26개(쉬움→어려움 두뇌 문제 12개 포함)</li><li>빠른 19문항을 마치면 남은 31문항만 이어서 정밀검사로 넘어가요(남은 % 표시). 빠른 결과를 먼저 볼 수도 있어요</li><li>영역마다 '자기 응답 + 실제 수행'을 합쳐 점수를 냅니다</li></ul></div>
   <p class="fine">이 테스트는 재미로 즐기는 콘텐츠이며 심리·지능 진단이 아닙니다. 테스트 응답은 내 기기 안에서만 계산되고 저장돼요. 익명 방문 통계와, 직접 신청한 경우의 이메일만 외부로 전송됩니다. 중간에 나가도 이어서 할 수 있어요. <a href="#" class="pp">개인정보처리방침</a></p>
 </section>
 
@@ -120,6 +120,11 @@ label.ck input{margin-top:4px;width:18px;height:18px;flex:none}
   <h2 id="pT"></h2><p class="m" id="pD"></p><div class="card" id="pHint" style="text-align:left"></div>
   <button class="btn" id="pGo">다음 단계로</button></section>
 
+<!-- 빠른 검사 완료 → 정밀 이어 하기 -->
+<section class="scr part" id="s-bridge"><div class="big" id="bN"></div><div class="bar" style="margin:14px 0 6px"><i id="bBar"></i></div>
+  <h2 id="bT"></h2><p style="font-weight:700;margin:2px 0 4px">⚡ 빠른 검사 완료!</p><p class="m" id="bD"></p>
+  <button class="btn" id="bGo">정밀검사 이어서 시작</button><button class="btn s" id="bSkip" style="margin-top:8px">빠른 결과 먼저 보기</button></section>
+
 <!-- 계산 중 -->
 <section class="scr" id="s-load" style="text-align:center;padding-top:50px">
   <div class="hero-ch" id="loadCh"></div>
@@ -130,7 +135,7 @@ label.ck input{margin-top:4px;width:18px;height:18px;flex:none}
 <!-- 결과 -->
 <section class="scr" id="s-res">
   <div class="rh" id="rh"></div>
-  <div class="card" id="upsell" style="display:none;background:#ECE9FF"><b>빠른 결과예요 ⚡</b><p class="m" style="font-size:14px;margin:4px 0 10px">남은 31문항(약 6분)을 이어서 하면 거꾸로 묻는 확인 문항과 어려운 두뇌 문제까지 반영된 정밀 결과가 나와요.</p><button class="btn" id="goMore">정밀 모드로 이어서 하기</button></div>
+  <div class="card" id="upsell" style="display:none;background:#ECE9FF"><b>빠른 결과예요 ⚡ <span id="upPct"></span></b><p class="m" style="font-size:14px;margin:4px 0 10px">남은 31문항(약 6분)을 이어서 하면 거꾸로 묻는 확인 문항과 어려운 두뇌 문제까지 반영된 정밀 결과가 나와요.</p><button class="btn" id="goMore">정밀 모드로 이어서 하기</button></div>
   <div class="card"><h2>나의 이야기</h2><p id="story" style="font-size:15.5px"></p></div>
   <div class="card"><h2>나의 재능 팔각형</h2><p class="m" id="radarNote">8가지 재능의 모양이에요. 점수는 상위 3개만 공개돼요.</p><div id="radar" style="display:flex;justify-content:center;margin:6px 0 4px"></div><div id="bars"></div></div>
   <div class="card"><h2>이 유형의 특징</h2><p class="m" id="hab" style="font-size:14.5px"></p><div class="duo2" id="bw"></div></div>
@@ -405,6 +410,9 @@ const QUICK = (()=>{ const ix = Q.map((q,i)=>i).filter(i=>Q[i].qk);
   return lik.concat(sjt, rt, iq); })();
 const QPARTS = [{n:"나의 모습",d:""},{n:"미니 도전",d:"상황 판단, 반응 속도, 두뇌 문제가 나와요. 뒤로 갈수록 조금씩 어려워져요."}];
 function cur(){ return ORD[qi]; }
+function progTxt(){ // 남은 비율 표시
+  if(MODE==="quick") return `${qi+1} / ${ORD.length} · ${Math.round((ORD.length-qi)/ORD.length*100)}% 남음`;
+  const doneN = Q.length-ORD.length+qi; return `전체 ${doneN+1} / ${Q.length} · ${Math.round((Q.length-doneN)/Q.length*100)}% 남음`; }
 function stageOf(i){ return MODE==="quick" ? (Q[i].o||Q[i].x ? 1 : 0) : Q[i].p; }
 function saveProg(){ try{localStorage.setItem("prog", JSON.stringify({ans, qi, partShown, MODE, ORD}));}catch(e){} }
 function startRun(mode, keep){
@@ -415,8 +423,8 @@ function startRun(mode, keep){
 function renderQ(){
   const i = cur(), q = Q[i]; clearTimeout(rtTimer);
   const stN = MODE==="quick" ? QPARTS[stageOf(i)].n : PARTS[q.p].n, stI = stageOf(i)+1;
-  $("qn").innerHTML = `<b style="color:var(--p)">${MODE==="quick"?"빠른":"정밀"} ${stI}단계 · ${stN}</b> &nbsp; ${qi+1} / ${ORD.length}${q.lv?` &nbsp; <span style="color:#E3A31B">난이도 ${"★".repeat(q.lv)}${"☆".repeat(3-q.lv)}</span>`:""}`;
-  $("qbar").style.width = (qi/ORD.length*100)+"%";
+  $("qn").innerHTML = `<b style="color:var(--p)">${MODE==="quick"?"빠른":"정밀"} ${stI}단계 · ${stN}</b> &nbsp; ${progTxt()}${q.lv?` &nbsp; <span style="color:#E3A31B">난이도 ${"★".repeat(q.lv)}${"☆".repeat(3-q.lv)}</span>`:""}`;
+  $("qbar").style.width = (MODE==="quick" ? qi/ORD.length*100 : (Q.length-ORD.length+qi)/Q.length*100)+"%";
   $("qt").textContent = q.t; $("qback").style.visibility = qi ? "visible" : "hidden";
   if(q.x){ renderReact(); return; }
   if(q.o){
@@ -505,6 +513,23 @@ function typeOf(sc0, m){
   return (spread <= 4 && low <= 25) ? "all" : D[idx[0][1]].k;
 }
 function finish(){
+  const done = ans.filter(v=>v!=null).length;
+  if(done < Q.length && MODE==="quick") return showBridge(done);
+  analyze();
+}
+function showBridge(done){
+  track("bridge"); const left = Q.length-done, pct = Math.round(left/Q.length*100);
+  R = {sc: score(), ev: evidence(), cons: consistency(), n: NICK, mode: "quick", ans: ans.slice()}; R.ty = typeOf(R.sc, "quick");
+  try{localStorage.setItem("lastResult", JSON.stringify(R)); localStorage.setItem("prog", JSON.stringify({ans, qi:0, partShown:0, MODE:"full", ORD:Q.map((q,i)=>i).filter(i=>ans[i]==null)}));}catch(e){}
+  $("bN").textContent = `${done}/${Q.length}`;
+  $("bBar").style.width = (done/Q.length*100)+"%";
+  $("bT").textContent = `정밀검사까지 ${pct}% 남았어요`;
+  $("bD").textContent = `남은 ${left}문항(약 6분)을 이어서 풀면 거꾸로 묻는 확인 문항과 어려운 두뇌 문제까지 반영된 정밀 결과가 나와요.`;
+  show("s-bridge");
+}
+$("bGo").onclick = ()=>{ track("more_full"); startRun("full", true); };
+$("bSkip").onclick = ()=>{ track("bridge_skip"); analyze(); };
+function analyze(){
   const sc = score(), done = ans.filter(v=>v!=null).length;
   const mode = done>=Q.length ? "full" : "quick";
   R = {sc, ty: typeOf(sc, mode), ev: evidence(), cons: consistency(), n: NICK, mode, ans: ans.slice()};
@@ -537,6 +562,7 @@ function radarSVG(sc, showN, size=300){
 function showResult(){
   const OPEN = PREVIEW || !CONFIG.paywall;
   $("upsell").style.display = R.mode==="quick" && R.ans ? "block" : "none";
+  if(R.mode==="quick" && R.ans) $("upPct").textContent = `· 정밀검사까지 ${Math.round(R.ans.filter(v=>v==null).length/Q.length*100)}% 남음`;
   const t = T[R.ty], col = R.ty==="all" ? "#5B4BDB" : D.find(x=>x.k===R.ty).c;
   document.documentElement.style.setProperty("--tc", col);
   $("rh").innerHTML = `<div class="k">${R.n?esc(R.n)+"님의":"나의"} 대표 재능 유형</div>${charSVG(R.ty,160)}<div class="code">${codeOf(R.sc,R.mode)}</div><div class="n">${t.n}</div><div class="t">${t.t}</div><div class="chips">${codeChips(R.sc,R.mode)}</div><div class="meme">“${t.meme}”</div><br>${R.cons?`<span class="cons">응답 일관성 ${R.cons}${R.cons==="낮음"?" · 천천히 다시 하면 더 정확해요":""}</span>`:""}`;
