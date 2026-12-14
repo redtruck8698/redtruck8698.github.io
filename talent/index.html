@@ -25,6 +25,15 @@ h2{font-size:22px;font-weight:900;letter-spacing:-.5px;margin-bottom:10px}
 p.m{color:var(--mut);font-size:15px}
 .btn{display:block;width:100%;border:0;border-radius:14px;padding:17px;font:inherit;font-size:17px;font-weight:700;background:var(--p);color:#fff;cursor:pointer;margin-top:12px}
 .btn.s{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.off{opacity:.4}
+.shc{border:2px solid var(--p)}.shg{display:flex;gap:8px;margin-top:10px}.shb{flex:1;border:0;border-radius:14px;padding:12px 4px;font:inherit;font-size:13.5px;font-weight:700;line-height:1.3;cursor:pointer}.shb span{display:block;font-size:24px;margin-bottom:4px}
+.shb.kk{background:#FEE500;color:#191919}.shb.ig{background:linear-gradient(135deg,#F58529,#DD2A7B,#8134AF);color:#fff}.shb.ln{background:#1D1B2F;color:#fff}
+.fab{position:fixed;right:16px;bottom:20px;z-index:8;border:0;border-radius:30px;padding:13px 18px;font:inherit;font-weight:700;font-size:15px;background:var(--p);color:#fff;box-shadow:0 6px 18px rgba(60,40,160,.35);display:none;cursor:pointer}
+.card.mailc{background:linear-gradient(135deg,#5B4BDB,#8E6CF0);color:#fff;border:0}
+.card.mailc h2,.card.mailc p,.card.mailc summary,.card.mailc details{color:#fff}#s-res{padding-bottom:80px}.mailc .row{display:flex;gap:8px;margin-top:12px}.mailc .row input{margin:0;flex:1;border:0}.mailc .row .btn{width:auto;margin:0;padding:0 18px;background:#1D1B2F;color:#fff;white-space:nowrap}
+.mailc .cks{background:rgba(255,255,255,.14);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:13.5px}.mailc .cks label{display:flex;gap:8px;align-items:center;margin:4px 0;color:#fff}.mailc .cks label.all{font-weight:700;border-bottom:1px solid rgba(255,255,255,.25);padding-bottom:7px;margin-bottom:7px}
+.mailc details{font-size:12.5px;opacity:.9;margin:2px 0 0 26px}.mailc summary{cursor:pointer;text-decoration:underline}.mailc .fine,.mailc .fine a{color:rgba(255,255,255,.85)}
+.mailc .done{display:none;text-align:center;font-size:17px;font-weight:700;padding:14px 0 4px}
 .btn:active{transform:scale(.98)}
 .card{background:var(--card);border-radius:20px;padding:22px 20px;margin-top:14px;box-shadow:0 2px 0 var(--line)}
 .dots{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
@@ -101,7 +110,7 @@ label.ck input{margin-top:4px;width:18px;height:18px;flex:none}
   <p class="m">하워드 가드너의 다중지능 이론, 정서지능(EQ), 창의성 연구에서 영감을 받아 만든 문항으로 8가지 재능을 팔각형 지도로 그려 드려요.</p>
   <div class="hero-ch" id="heroCh"></div>
   <div class="dots"><span>🧩 논리</span><span>💬 언어</span><span>💗 공감</span><span>💡 창의</span><span>🧭 공간</span><span>⚡ 몸</span><span>🌙 성찰</span><span>🔥 관계</span></div>
-  <input type="text" id="nm" maxlength="10" placeholder="닉네임을 먼저 적어 주세요 (예: 민지)" style="margin-bottom:10px"><button class="btn" id="go">빠른 테스트 시작 (3분 · 19문항)</button><button class="btn s" id="goFull" style="margin-top:8px">정밀 테스트 (9분 · 50문항)</button><div id="again"></div>
+  <label for="nm" style="display:block;font-weight:700;font-size:14px;text-align:left;margin-top:6px">닉네임 <span style="color:#D9472B">(필수)</span></label><input type="text" id="nm" maxlength="10" placeholder="결과에 표시될 이름 (예: 민지)" style="margin:6px 0 10px" autocomplete="nickname"><button class="btn" id="go">빠른 테스트 시작 (3분 · 19문항)</button><button class="btn s" id="goFull" style="margin-top:8px">정밀 테스트 (9분 · 50문항)</button><div id="again"></div>
   <div class="card mt"><b>이렇게 측정해요</b><ul><li><b>빠른 모드</b>: 평소 모습 8문항 + 상황 판단·반응 속도·두뇌 문제 11개</li><li><b>정밀 모드</b>: 평소 모습 24문항(그중 8개는 거꾸로 묻는 확인 문항) + 직접 풀어 보는 과제 26개(쉬움→어려움 두뇌 문제 12개 포함)</li><li>빠른 19문항을 마치면 남은 31문항만 이어서 정밀검사로 넘어가요(남은 % 표시). 빠른 결과를 먼저 볼 수도 있어요</li><li>영역마다 '자기 응답 + 실제 수행'을 합쳐 점수를 냅니다</li></ul></div>
   <p class="fine">이 테스트는 재미로 즐기는 콘텐츠이며 심리·지능 진단이 아닙니다. 테스트 응답은 내 기기 안에서만 계산되고 저장돼요. 익명 방문 통계와, 직접 신청한 경우의 이메일만 외부로 전송됩니다. 중간에 나가도 이어서 할 수 있어요. <a href="#" class="pp">개인정보처리방침</a></p>
 </section>
@@ -132,13 +141,26 @@ label.ck input{margin-top:4px;width:18px;height:18px;flex:none}
   <ul class="al" id="al"></ul>
 </section>
 
+<button class="fab" id="fab">📤 결과 공유</button>
 <!-- 결과 -->
 <section class="scr" id="s-res">
   <div class="rh" id="rh"></div>
+  <div class="card shc" id="shareCard"><h2>📣 내 결과 자랑하기</h2>
+    <div class="shg"><button class="shb kk" id="shKakao"><span>💬</span>카톡·문자로<br>보내기</button><button class="shb ig" id="mkcard"><span>📸</span>인스타 스토리<br>카드</button><button class="shb ln" id="shCopy"><span>🔗</span>링크<br>복사</button></div>
+    <p class="fine" style="margin-top:8px">링크를 받은 친구가 테스트를 하면 둘의 궁합이 바로 나와요.</p><img id="cardPrev" alt="결과 카드 미리보기"></div>
   <div class="card" id="upsell" style="display:none;background:#ECE9FF"><b>빠른 결과예요 ⚡ <span id="upPct"></span></b><p class="m" style="font-size:14px;margin:4px 0 10px">남은 31문항(약 6분)을 이어서 하면 거꾸로 묻는 확인 문항과 어려운 두뇌 문제까지 반영된 정밀 결과가 나와요.</p><button class="btn" id="goMore">정밀 모드로 이어서 하기</button></div>
   <div class="card"><h2>나의 이야기</h2><p id="story" style="font-size:15.5px"></p></div>
   <div class="card"><h2>나의 재능 팔각형</h2><p class="m" id="radarNote">8가지 재능의 모양이에요. 점수는 상위 3개만 공개돼요.</p><div id="radar" style="display:flex;justify-content:center;margin:6px 0 4px"></div><div id="bars"></div></div>
   <div class="card"><h2>이 유형의 특징</h2><p class="m" id="hab" style="font-size:14.5px"></p><div class="duo2" id="bw"></div></div>
+  <div class="card mailc" id="mailCard"><h2>📬 한 달 뒤, 나는 달라졌을까?</h2><p style="font-size:14.5px;margin:4px 0 0">한 달 뒤 다시 해 보라고 <b>'변화 리포트' 알림 메일</b>을 딱 1번 보내 드려요. 신청은 자유이고, 안 해도 모든 기능을 쓸 수 있어요.</p>
+    <form id="mail"><div class="row"><input type="email" id="em" placeholder="이메일 주소" autocomplete="email"><button class="btn" type="submit" id="mailBtn">알림 받기</button></div>
+      <div class="cks"><label class="all"><input type="checkbox" id="cAll"><span>아래 항목에 모두 동의</span></label>
+      <label><input type="checkbox" id="c0"><span>[필수] 만 14세 이상입니다</span></label>
+      <label><input type="checkbox" id="c1"><span>[필수] 개인정보 수집·이용 동의</span></label>
+      <details><summary>내용 보기</summary>항목: 이메일 주소 / 목적: '다음 달 변화 리포트' 알림 발송 / 보유: 발송 후 또는 동의 철회 시 지체 없이 파기. 동의를 거부할 수 있으며, 거부 시 알림만 받을 수 없습니다.</details>
+      <label><input type="checkbox" id="c2"><span>[선택] 새 테스트·이벤트 소식(광고성 정보) 수신</span></label></div></form>
+    <div class="done" id="mailDone">✅ 신청 완료! 한 달 뒤에 만나요</div>
+    <p class="fine" style="margin-top:8px">이메일은 Google Forms(미국 서버)에 저장돼요. <a href="#" class="pp">개인정보처리방침</a></p></div>
   <div class="ad-slot" data-ad="result-mid">광고</div>
   <div class="card"><h2>이럴 때 빛나요</h2><ul class="l" id="str"></ul>
     <div class="re" id="ref"></div></div>
@@ -151,15 +173,7 @@ label.ck input{margin-top:4px;width:18px;height:18px;flex:none}
   <div class="card"><h2>친구와 궁합 보기</h2><p class="m">링크를 받은 친구는 내 유형을 먼저 보고, 3분 빠른 테스트만 끝내면 둘의 궁합이 바로 나와요.</p>
     <input type="text" id="nick" maxlength="10" placeholder="친구에게 보일 내 이름 (예: 민지)">
     <button class="btn" id="invite">궁합 링크 보내기</button></div>
-  <div class="card"><h2>결과 카드 저장·공유</h2><p class="m">인스타 스토리에 딱 맞는 크기예요.</p>
-    <button class="btn" id="mkcard">스토리 카드 만들기</button><img id="cardPrev" alt="결과 카드 미리보기"></div>
-  <div class="card"><h2>다음 달, 나는 달라졌을까?</h2><p class="m">원하시면 한 달 뒤 다시 해 볼 수 있게 '변화 리포트' 알림을 메일로 보내 드려요. 신청하지 않아도 모든 기능을 쓸 수 있어요.</p>
-    <form id="mail"><input type="email" id="em" placeholder="이메일 주소" autocomplete="email">
-      <label class="ck"><input type="checkbox" id="c0"><span>[필수] 만 14세 이상입니다.</span></label>
-      <label class="ck"><input type="checkbox" id="c1"><span>[필수] 개인정보 수집·이용 동의: 이메일 주소를 '다음 달 변화 리포트' 알림 발송에만 사용하고, 발송 후 또는 동의 철회 시 지체 없이 파기합니다. 동의를 거부할 수 있으며, 거부 시 알림만 받을 수 없습니다.</span></label>
-      <label class="ck"><input type="checkbox" id="c2"><span>[선택] 새 테스트·이벤트 소식(광고성 정보) 메일 수신 동의</span></label>
-      <button class="btn s" type="submit" id="mailBtn">변화 리포트 알림 신청</button></form><p class="fine" style="margin-top:8px">이메일은 Google Forms(미국 서버)에 저장돼요. 자세한 내용은 <a href="#" class="pp">개인정보처리방침</a>을 확인해 주세요.</p></div>
-  <div class="card mt"><h2>이렇게 계산했어요</h2><ul>
+    <div class="card mt"><h2>이렇게 계산했어요</h2><ul>
   <li><b>8가지 재능</b>: 가드너의 다중지능 중 언어·논리·공간·신체·대인·자기이해 6개 + 정서지능(공감, Salovey·Mayer) + 창의성(확산적·연합적 사고, Guilford·Mednick)</li>
   <li><b>점수</b>: 영역마다 자기 응답 3문항(1개는 역문항) + 수행 과제(논리·언어·공간은 쉬움→어려움 4문제, 공감·창의·성찰·관계는 상황 판단 3문제, 몸은 반응 속도 2회)의 정답 수를 합쳐 100점 만점으로 환산. 과제 비중이 50~57%라 실제로 풀어야 점수가 올라가요</li>
   <li><b>등급</b>: 85 이상 매우 강함, 70 이상 강함, 50 이상 보통, 그 아래는 성장 여지</li>
@@ -393,7 +407,7 @@ let NICK = ""; try{ NICK = localStorage.getItem("nick")||""; }catch(e){}
 const esc = x => String(x).replace(/[<>&"]/g, c=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"})[c]);
 const PREVIEW = new URLSearchParams(location.search).get("preview")==="e6d9cc0b"; // 대표 확인용: 잠금 해제·통계 미기록
 let ans = new Array(Q.length).fill(null), qi = 0, R = null, inviter = null;
-function show(id){document.querySelectorAll(".scr").forEach(s=>s.classList.toggle("on", s.id===id)); scrollTo(0,0);}
+function show(id){document.querySelectorAll(".scr").forEach(s=>s.classList.toggle("on", s.id===id)); scrollTo(0,0); const f=document.getElementById("fab"); if(f) f.style.display = id==="s-res" ? "block" : "none";}
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),2200);}
 function track(ev){
   if(PREVIEW) return;
@@ -619,16 +633,21 @@ function showCompat(){
 }
 $("toMine").onclick = ()=>{ inviter=null; history.replaceState(null,"",location.pathname); showResult(); };
 
+// ===== 공유 (카톡·문자 = 휴대폰 공유창, 미지원 시 링크 복사) =====
+function shareData(){ const n = ($("nick").value.trim() || R.n || "").slice(0,10);
+  return { url: CONFIG.siteUrl + "#f=" + enc({n, sc:R.sc, m:R.mode}),
+    text: `${n||"친구"}의 재능 유형은 '${T[R.ty].n}'! 너랑 나 궁합은 몇 %일까? 3분 테스트 해 봐 👇` }; }
+async function copyLink(){ const {url,text}=shareData();
+  try{ await navigator.clipboard.writeText(text+"\n"+url); toast("링크를 복사했어요. 카톡이나 DM에 붙여넣어 보내 주세요!"); }
+  catch(e){ prompt("이 링크를 복사해서 보내 주세요", url); } }
+async function shareLink(src){ const {url,text}=shareData(); track("share_"+src);
+  if(navigator.share){ try{ await navigator.share({title:"재능 궁합 테스트", text, url}); track("share_done"); return; }catch(e){ if(e && e.name==="AbortError") return; } }
+  copyLink(); }
+$("shKakao").onclick = ()=>shareLink("kakao");
+$("shCopy").onclick = ()=>{ track("share_copy"); copyLink(); };
+$("fab").onclick = ()=>shareLink("fab");
 // ===== 초대 링크 =====
-$("invite").onclick = async ()=>{
-  const n = $("nick").value.trim().slice(0,10);
-  const url = CONFIG.siteUrl + "#f=" + enc({n, sc:R.sc, m:R.mode});
-  const text = `${n||"친구"}의 재능 유형은 '${T[R.ty].n}'! 너랑 나 궁합은 몇 %일까? 9분 테스트 해 봐 👇`;
-  track("invite");
-  if(navigator.share){ try{ await navigator.share({title:"재능 궁합 테스트", text, url}); return; }catch(e){} }
-  try{ await navigator.clipboard.writeText(text+"\n"+url); toast("링크를 복사했어요. 친구에게 붙여넣어 보내 주세요!"); }
-  catch(e){ prompt("이 링크를 복사해서 보내 주세요", url); }
-};
+$("invite").onclick = ()=>{ track("invite"); shareLink("invite"); };
 
 // ===== 스토리 카드 (1080x1920) =====
 function wrap(ctx, text, x, y, maxW, lh){
@@ -665,11 +684,13 @@ $("mkcard").onclick = async ()=>{
   const blob = await new Promise(r=>cv.toBlob(r,"image/png")); const file = new File([blob],"my-talent.png",{type:"image/png"});
   $("cardPrev").src = URL.createObjectURL(blob); $("cardPrev").style.display="block"; track("card_make");
   if(navigator.canShare && navigator.canShare({files:[file]})){ try{ await navigator.share({files:[file], title:"나의 재능 유형"}); track("card_share"); return; }catch(e){} }
-  const a=document.createElement("a"); a.href=$("cardPrev").src; a.download="my-talent.png"; a.click(); toast("카드를 저장했어요. 인스타 스토리에 올려 보세요!");
+  const a=document.createElement("a"); a.href=$("cardPrev").src; a.download="my-talent.png"; a.click(); toast("카드를 저장했어요. 인스타 스토리에서 사진으로 올려 보세요!");
 };
 function roundRect(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();}
 
 // ===== 변화 리포트 이메일 (선택) =====
+$("cAll").onchange = ()=>["c0","c1","c2"].forEach(id=>$(id).checked=$("cAll").checked);
+["c0","c1","c2"].forEach(id=>$(id).addEventListener("change",()=>{ $("cAll").checked=["c0","c1","c2"].every(x=>$(x).checked); }));
 $("mail").onsubmit = e=>{
   e.preventDefault();
   const em = $("em").value.trim();
@@ -677,7 +698,7 @@ $("mail").onsubmit = e=>{
   if(!$("c0").checked) return toast("만 14세 이상만 신청할 수 있어요"); if(!$("c1").checked) return toast("알림 발송을 위해 [필수] 항목에 동의가 필요해요");
   if(!CONFIG.mailFormAction){ track("mail_try"); return toast("알림 신청은 곧 열려요. 이메일은 저장하지 않았어요."); }
   const f = new FormData(); f.append(CONFIG.mailFormFields.email, em); f.append(CONFIG.mailFormFields.c2, $("c2").checked?"Y":"N");
-  fetch(CONFIG.mailFormAction,{method:"POST",mode:"no-cors",body:f}).finally(()=>{ track("mail_ok"); $("mailBtn").textContent="신청 완료! 한 달 뒤에 만나요"; $("mailBtn").disabled=true; });
+  fetch(CONFIG.mailFormAction,{method:"POST",mode:"no-cors",body:f}).finally(()=>{ track("mail_ok"); $("mail").style.display="none"; $("mailDone").style.display="block"; });
 };
 
 // ===== 개인정보처리방침 =====
@@ -689,6 +710,8 @@ $("ppContact").textContent = CONFIG.contact ? "연락처: "+CONFIG.contact : "�
 // ===== 시작 =====
 $("heroCh").innerHTML = ["logic","heart","idea"].map(k=>charSVG(k,96)).join("");
 function needNick(){ const nm=$("nm").value.trim().slice(0,10); if(!nm){ $("nm").focus(); toast("닉네임을 먼저 적어 주세요"); return false; } NICK=nm; try{localStorage.setItem("nick",nm);}catch(e){} return true; }
+function nickUI(){ const ok=!!$("nm").value.trim(); $("go").classList.toggle("off",!ok); $("goFull").classList.toggle("off",!ok); }
+$("nm").addEventListener("input", nickUI);
 $("go").onclick = ()=>{ if(!needNick()) return; track("start"); startRun("quick"); };
 $("goFull").onclick = ()=>{ if(!needNick()) return; track("start_full"); startRun("full"); };
 $("goMore").onclick = ()=>{ track("more_full"); if(R && R.ans) for(let i=0;i<Q.length;i++) ans[i]=R.ans[i]; NICK = R.n||NICK; startRun("full", true); };
@@ -708,8 +731,8 @@ $("retry").onclick = ()=>{ inviter=null; history.replaceState(null,"",location.p
   if(prog) h+=`<button class="btn s" id="resume" style="margin-top:10px">이어서 하기 (${(prog.ORD||[]).filter(i=>prog.ans[i]!=null).length}/${(prog.ORD||[]).length||Q.length})</button>`;
   if(last && !inviter) h+=`<button class="btn s" id="lastBtn" style="margin-top:10px">지난 결과 다시 보기</button>`;
   $("again").innerHTML=h;
-  if(NICK) $("nm").value = NICK;
-  if(prog) $("resume").onclick=()=>{ track("resume"); for(let i=0;i<Q.length;i++) ans[i]=prog.ans[i];
+  if(NICK) $("nm").value = NICK; nickUI();
+  if(prog) $("resume").onclick=()=>{ if(!NICK && !needNick()) return; track("resume"); for(let i=0;i<Q.length;i++) ans[i]=prog.ans[i];
     MODE = prog.MODE||"full"; ORD = Array.isArray(prog.ORD)&&prog.ORD.length ? prog.ORD : Q.map((q,i)=>i);
     qi = ORD.findIndex(i=>ans[i]==null); if(qi<0) return finish();
     partShown = Math.max(prog.partShown||0, stageOf(ORD[qi])); show("s-q"); renderQ(); };
