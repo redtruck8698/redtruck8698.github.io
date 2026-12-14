@@ -26,6 +26,12 @@ p.m{color:var(--mut);font-size:15px}
 .btn{display:block;width:100%;border:0;border-radius:14px;padding:17px;font:inherit;font-size:17px;font-weight:700;background:var(--p);color:#fff;cursor:pointer;margin-top:12px}
 .btn.s{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
 .btn.off{opacity:.4}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.slides::-webkit-scrollbar{display:none}
+.sl{flex:0 0 100%;scroll-snap-align:center;min-height:470px;display:flex;flex-direction:column}.sl>.card,.sl>.rh{flex:1;margin-top:8px}
+.slk{font-size:11px;font-weight:900;letter-spacing:2px;color:var(--p);margin-bottom:4px}
+.sl-top{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mut);font-weight:700;margin-top:4px}.sl-bar{display:flex;gap:4px;flex:1}.sl-bar i{flex:1;height:4px;border-radius:2px;background:var(--line)}.sl-bar i.on{background:var(--p)}
+.sl-nav{display:flex;gap:8px;margin-top:10px}.sl-nav .btn{margin:0}
+.t3{display:flex;align-items:center;gap:10px;margin:10px 0}.t3 .r{font-size:22px;font-weight:900;width:28px;color:var(--p)}.t3 .nm{flex:1;font-weight:700}.t3 .v{font-size:22px;font-weight:900}
 .shc{border:2px solid var(--p)}.ics{display:flex;justify-content:center;gap:14px;margin-top:12px}.ic{width:46px;height:46px;border-radius:50%;border:0;color:#fff;font:inherit;font-size:11.5px;font-weight:700;cursor:pointer;padding:0}.shg{display:flex;gap:8px;margin-top:10px}.shb{flex:1;border:0;border-radius:14px;padding:12px 4px;font:inherit;font-size:13.5px;font-weight:700;line-height:1.3;cursor:pointer}.shb span{display:block;font-size:24px;margin-bottom:4px}
 .shb.kk{background:#FEE500;color:#191919}.shb.ig{background:linear-gradient(135deg,#F58529,#DD2A7B,#8134AF);color:#fff}.shb.ln{background:#1D1B2F;color:#fff}
 .fab{position:fixed;right:16px;bottom:20px;z-index:8;border:0;border-radius:30px;padding:13px 18px;font:inherit;font-weight:700;font-size:15px;background:var(--p);color:#fff;box-shadow:0 6px 18px rgba(60,40,160,.35);display:none;cursor:pointer}
@@ -143,14 +149,20 @@ label.ck input{margin-top:4px;width:18px;height:18px;flex:none}
 
 <!-- 결과 -->
 <section class="scr" id="s-res">
-  <div class="rh" id="rh"></div>
-  <div class="card shc" id="shareCard"><button class="btn" id="shMain" style="margin-top:0">📤 친구에게 공유하기</button>
+  <div class="sl-top"><span id="slN">1 / 7</span><div class="sl-bar" id="slBar"></div></div>
+  <div class="slides" id="slides">
+  <div class="sl"><div class="rh" id="rh"></div></div>
+  <div class="sl"><div class="card"><div class="slk">STORY</div><h2>나의 이야기</h2><p id="story" style="font-size:15.5px"></p></div></div>
+  <div class="sl"><div class="card"><div class="slk">SHAPE</div><h2>나의 재능 팔각형</h2><p class="m" id="radarNote">8가지 재능의 모양이에요. 점수는 상위 3개만 공개돼요.</p><div id="radar" style="display:flex;justify-content:center;margin:6px 0 4px"></div></div></div>
+  <div class="sl"><div class="card"><div class="slk">TOP 3</div><h2>나의 강점 TOP 3</h2><div id="top3"></div><ul class="l" id="str"></ul></div></div>
+  <div class="sl"><div class="card"><div class="slk">CHARACTER</div><h2>이 유형의 특징</h2><p class="m" id="hab" style="font-size:14.5px"></p><div class="re" id="ref"></div><div class="duo2" id="bw"></div></div></div>
+  <div class="sl"><div class="card"><div class="slk">GROWTH</div><h2>나의 성장 그래프</h2><div id="grow"></div></div></div>
+  <div class="sl"><div class="card shc" id="shareCard"><div class="slk">SHARE</div><h2>친구는 무슨 유형일까?</h2><p class="m" style="font-size:14.5px">링크를 보내면 친구가 3분 테스트 후 둘의 궁합을 바로 볼 수 있어요.</p><button class="btn" id="shMain" style="margin-top:0">📤 친구에게 공유하기</button>
     <div class="ics"><button class="ic" id="shKakao" style="background:#FEE500;color:#191919">카톡</button><button class="ic" id="mkcard" style="background:linear-gradient(135deg,#F58529,#DD2A7B,#8134AF)">인스타</button><button class="ic" id="shSms" style="background:#34C759">문자</button><button class="ic" id="shCopy" style="background:#1D1B2F">링크</button></div>
-    <p class="fine" style="margin-top:8px;text-align:center">친구가 링크로 테스트하면 둘의 궁합이 바로 나와요</p><img id="cardPrev" alt="결과 카드 미리보기"></div>
+    <p class="fine" style="margin-top:8px;text-align:center">친구가 링크로 테스트하면 둘의 궁합이 바로 나와요</p><img id="cardPrev" alt="결과 카드 미리보기"></div></div>
+  </div>
+  <div class="sl-nav"><button class="btn s" id="slPrev">‹ 이전</button><button class="btn" id="slNext">다음 ›</button></div>
   <div class="card" id="upsell" style="display:none;background:#ECE9FF"><b>빠른 결과예요 ⚡ <span id="upPct"></span></b><p class="m" style="font-size:14px;margin:4px 0 10px">남은 31문항(약 6분)을 이어서 하면 거꾸로 묻는 확인 문항과 어려운 두뇌 문제까지 반영된 정밀 결과가 나와요.</p><button class="btn" id="goMore">정밀 모드로 이어서 하기</button></div>
-  <div class="card"><h2>나의 이야기</h2><p id="story" style="font-size:15.5px"></p></div>
-  <div class="card"><h2>나의 재능 팔각형</h2><p class="m" id="radarNote">8가지 재능의 모양이에요. 점수는 상위 3개만 공개돼요.</p><div id="radar" style="display:flex;justify-content:center;margin:6px 0 4px"></div><div id="bars"></div></div>
-  <div class="card"><h2>이 유형의 특징</h2><p class="m" id="hab" style="font-size:14.5px"></p><div class="duo2" id="bw"></div></div>
   <div class="card mailc" id="mailCard"><h2>📬 한 달 뒤, 나는 달라졌을까?</h2><p style="font-size:14.5px;margin:4px 0 0">한 달 뒤 다시 해 보라고 <b>'변화 리포트' 알림 메일</b>을 딱 1번 보내 드려요. 신청은 자유이고, 안 해도 모든 기능을 쓸 수 있어요.</p>
     <form id="mail"><div class="row"><input type="email" id="em" placeholder="이메일 주소" autocomplete="email"><button class="btn" type="submit" id="mailBtn">알림 받기</button></div>
       <div class="cks"><label class="all"><input type="checkbox" id="cAll"><span>아래 항목에 모두 동의</span></label>
@@ -160,9 +172,10 @@ label.ck input{margin-top:4px;width:18px;height:18px;flex:none}
       <label><input type="checkbox" id="c2"><span>[선택] 새 테스트·이벤트 소식(광고성 정보) 수신</span></label></div></form>
     <div class="done" id="mailDone">✅ 신청 완료! 한 달 뒤에 만나요</div>
     <p class="fine" style="margin-top:8px">이메일은 Google Forms(미국 서버)에 저장돼요. <a href="#" class="pp">개인정보처리방침</a></p></div>
+  <button class="btn s" id="moreBtn" style="margin-top:14px">▼ 전체 리포트 더 보기</button>
+  <div id="more" style="display:none">
+  <div class="card"><h2>8가지 재능 자세히</h2><div id="bars"></div></div>
   <div class="ad-slot" data-ad="result-mid">광고</div>
-  <div class="card"><h2>이럴 때 빛나요</h2><ul class="l" id="str"></ul>
-    <div class="re" id="ref"></div></div>
   <div class="card paywall" id="pw">
     <div class="lock" id="lockedBody"></div>
     <div class="ov"><b>전체 리포트에 더 있어요</b><p class="m" style="margin:6px 0 2px;font-size:14px">8가지 재능 점수 전체 · 연애·관계 스타일 · 잘 맞는 일 · 30일 성장 미션</p>
@@ -172,12 +185,13 @@ label.ck input{margin-top:4px;width:18px;height:18px;flex:none}
   <div class="card"><h2>친구와 궁합 보기</h2><p class="m">링크를 받은 친구는 내 유형을 먼저 보고, 3분 빠른 테스트만 끝내면 둘의 궁합이 바로 나와요.</p>
     <input type="text" id="nick" maxlength="10" placeholder="친구에게 보일 내 이름 (예: 민지)">
     <button class="btn" id="invite">궁합 링크 보내기</button></div>
-    <div class="card mt"><h2>이렇게 계산했어요</h2><ul>
+  <div class="card mt"><h2>이렇게 계산했어요</h2><ul>
   <li><b>8가지 재능</b>: 가드너의 다중지능 중 언어·논리·공간·신체·대인·자기이해 6개 + 정서지능(공감, Salovey·Mayer) + 창의성(확산적·연합적 사고, Guilford·Mednick)</li>
   <li><b>점수</b>: 영역마다 자기 응답 3문항(1개는 역문항) + 수행 과제(논리·언어·공간은 쉬움→어려움 4문제, 공감·창의·성찰·관계는 상황 판단 3문제, 몸은 반응 속도 2회)의 정답 수를 합쳐 점수를 낸 뒤, 영역마다 문항 수·난이도가 달라 생기는 차이를 없애려고 평균 65점 기준의 표준 점수로 바꿔 보여 줘요. 팔각형·막대·대표 유형이 모두 같은 점수를 써요(기준값은 초기값이며 참여 데이터로 보정 예정). 과제 비중이 50~57%라 실제로 풀어야 점수가 올라가요</li>
   <li><b>등급</b>: 85 이상 매우 강함, 70 이상 강함, 50 이상 보통, 그 아래는 성장 여지</li>
   <li><b>응답 일관성</b>: 같은 내용을 거꾸로 물은 문항으로 확인해요(정밀 모드)</li><li><b>상황 판단 문제</b>: 그럴듯한 선택지 중 연구에서 더 효과적이라고 보는 행동에 높은 점수를 주고, 다른 선택지도 부분 점수를 받아요</li><li><b>빠른 모드</b>는 영역마다 문항이 적어 정밀 모드보다 오차가 커요</li>
   <li>아직 다른 참여자와 비교한 백분위는 쓰지 않아요. 참여 데이터가 충분히 쌓이면 '상위 몇 %'를 알려 드릴게요.</li></ul></div>
+  </div>
   <button class="btn s" id="retry">처음부터 다시 하기</button>
   <p class="fine">이 결과는 재미로 즐기는 콘텐츠이며 심리·지능 진단이 아닙니다. 하워드 가드너의 다중지능 개념에서 영감을 받았지만, 다중지능 이론은 과학적 근거에 대한 논쟁이 있습니다. <a href="#" class="pp">개인정보처리방침</a></p>
 </section>
@@ -288,6 +302,68 @@ const Q = [
  {p:3,d:1,lv:3,t:"'반추하다'의 뜻으로 가장 알맞은 것은?",o:["되풀이하여 곰곰이 생각하다","반대하며 따지다","뒤로 물러나다","처음부터 다시 시작하다"],a:0},
  {p:3,d:4,lv:3,t:"정사각형 종이를 반으로 접고, 다시 반으로 접었다(4겹). 접힌 종이의 한가운데에 구멍을 하나 뚫고 펼치면 구멍은 몇 개?",o:["1개","2개","4개","8개"],a:2},
  {p:3,d:0,lv:3,t:"다음에 올 숫자는?\n1, 2, 6, 15, 31, ?",o:["47","56","62","63"],a:1}];
+const ALT = [
+ {t:"처음 보는 게임이나 앱도 몇 번 만져 보면 규칙이 금방 보인다"},
+ {t:"생각이 복잡할 때 글로 적어 보면 정리가 된다"},
+ {t:"친구 목소리만 들어도 무슨 일이 있는지 느껴진다"},
+ {t:"늘 하던 방식보다 새로운 방법을 시도해 보고 싶어진다"},
+ {t:"평소 말 많던 친구가 단톡방에서 며칠째 이모티콘만 보낸다. 가장 가능성 높은 친구의 마음은?",o:["단톡방 대화에 관심이 없어졌다","무슨 일이 있어 말할 기운이 없다","요즘 바빠서 짧게 답할 뿐이다","나에게 화가 나 있다"],a:1,w:[0,4,2,0]},
+ {t:"지도 앱 없이도 한 번 가 본 길은 잘 기억한다"},
+ {t:"새로운 운동 동작을 몇 번 보면 금방 따라 한다"},
+ {t:"기분이 왜 이런지 스스로 이유를 꽤 정확히 안다"},
+ {t:"처음 만난 사람들 사이에서도 대화를 먼저 여는 편이다"},
+ {t:"세 단어 모두와 어울리는 말은? 물 · 발 · 숨",o:["소리","길","가락","자국"],a:0},
+ {t:"세 단어 모두와 어울리는 말은? 손 · 발 · 머리",o:["끝","목","등","톱"],a:0},
+ {t:"결정하기 전에 장단점을 목록으로 적어 따져 본다"},
+ {t:"책이나 영상에서 좋은 표현을 보면 따로 기억해 둔다"},
+ {t:"다른 사람 입장이 되어 생각해 보는 게 어렵지 않다"},
+ {t:"중요한 면접 직전 심장이 빨리 뛰고 손이 떨린다. 가장 도움이 되는 행동은?",o:["긴장을 숨기려고 아무렇지 않은 척한다","천천히 숨 쉬며 '설레서 그런 거야'라고 스스로에게 말한다","예상 질문 답변을 처음부터 다시 외운다","친구에게 메시지로 걱정을 털어놓는다"],a:1,w:[0,4,0,2]},
+ {t:"멍하니 있을 때 엉뚱한 상상이 자주 떠오른다"},
+ {t:"짐을 상자에 어떻게 넣어야 다 들어갈지 금방 감이 온다"},
+ {t:"몸을 쓰는 활동을 하고 나면 머리가 더 맑아진다"},
+ {t:"자기 전에 오늘 하루를 떠올리며 정리하는 편이다"},
+ {t:"동아리 행사 준비 중 한 명이 계속 일을 안 한다. 가장 좋은 방법은?",o:["단톡방에서 공개적으로 지적한다","리더에게 대신 말해 달라고 한다","따로 만나 사정을 듣고 맡을 수 있는 일을 함께 정한다","그 사람 몫까지 내가 조용히 한다"],a:2,w:[0,2,4,0]},
+ {t:"모임에서 누가 어떤 일을 잘하는지 금방 파악한다"},
+ {t:"운동을 시작하겠다고 해 놓고 일주일째 못 하고 있다. 가장 효과적인 첫 행동은?",o:["의지가 생길 때까지 기다린다","오늘 운동화만 신고 5분 걷기부터 한다","왜 못 했는지 곰곰이 따져 본다","한 달 운동 계획표를 새로 짠다"],a:1,w:[0,4,2,0]},
+ {t:"친구가 다른 친구 험담을 나에게 계속한다. 가장 좋은 대응은?",o:["맞장구를 쳐서 친구 기분을 풀어 준다","속상한 마음은 들어 주되, 당사자와 직접 이야기해 보라고 권한다","들은 말을 그 친구에게 전해 준다","화제를 바꾸고 모른 척한다"],a:1,w:[0,4,0,2]},
+ {t:"숫자가 많은 자료를 보면 읽기도 전에 지친다"},
+ {t:"말로 설명하려다 단어가 안 떠올라 답답할 때가 많다"},
+ {t:"중요한 시험에 떨어진 친구가 연락해 왔다. 첫마디로 가장 좋은 것은?",o:["다음 시험은 언제야? 바로 다시 준비하자","요즘 다들 떨어지더라","정말 속상하겠다. 얼마나 열심히 했는지 알아","그래도 너 다른 건 잘하잖아"],a:2,w:[0,0,4,2]},
+ {t:"친구가 왜 서운해하는지 듣고 나서야 알게 될 때가 많다"},
+ {t:"정해진 답이 없는 과제를 받으면 막막하다"},
+ {t:"처음 간 건물에서 출구를 찾느라 헤맨 적이 많다"},
+ {t:"공이나 도구를 다루는 운동은 몸이 잘 안 따라 준다"},
+ {t:"세 단어 모두와 어울리는 말은? 달 · 별 · 눈",o:["빛","님","살","물"],a:0},
+ {t:"화가 나도 왜 화가 났는지 설명하기 어렵다"},
+ {t:"여럿이 함께하는 활동보다 혼자 하는 게 훨씬 편하다"},
+ {t:"다음 중 '서운함'을 느낄 가능성이 가장 큰 상황은?",o:["택배가 하루 늦게 올 때","친한 친구가 내 생일을 잊었을 때","비가 갑자기 쏟아질 때","가게 줄이 길 때"],a:1},
+ {t:"발표 연습 때마다 같은 부분에서 막힌다. 가장 효과적인 방법은?",o:["실전에선 잘될 거라 믿는다","막히는 부분만 녹음해 들으며 고친다","친구에게 들어 봐 달라고 한다","대본을 통째로 다시 쓴다"],a:1,w:[0,4,2,2]},
+ null,
+ {t:"새로 온 팀원이 어색해하며 혼자 앉아 있다. 가장 좋은 방법은?",o:["적응할 시간을 주고 기다린다","옆에 앉아 간단한 질문으로 대화를 연다","다른 사람에게 챙겨 주라고 부탁한다","단체 대화방에 환영 인사를 올린다"],a:1,w:[2,4,0,2]},
+ null,
+ {t:"다음에 올 숫자는?\n3, 5, 9, 15, 23, ?",o:["31","33","35","29"],a:1},
+ {t:"빈칸에 가장 알맞은 말은?\n요리사 : 주방 = 화가 : ?",o:["붓","그림","화실","물감"],a:2},
+ {t:"거울에 비친 시계가 2시 정각으로 보인다. 실제 시각은?",o:["2시","8시","10시","4시"],a:2},
+ {t:"'만끽하다'의 뜻으로 가장 알맞은 것은?",o:["마음껏 누리다","조금씩 아끼다","끝까지 참다","남에게 나누다"],a:0},
+ {t:"'비가 오면 길이 젖는다. 지금 길이 젖어 있다.'\n여기서 확실히 말할 수 있는 것은?",o:["비가 왔다","비가 오지 않았다","비가 왔는지는 알 수 없다","곧 비가 온다"],a:2},
+ {t:"글자 'ㄴ'을 시계 방향으로 90도 돌리면?",o:["ㄱ","┌","┘","┐"],a:1},
+ {t:"'증가 : 감소'와 같은 관계인 것은?",o:["학교 : 학생","입장 : 퇴장","노래 : 가수","기쁨 : 행복"],a:1},
+ {t:"각 줄에 같은 규칙이 있어요. ?에 올 수는?\n2 · 5 · 11\n3 · 7 · 15\n4 · 9 · ?",o:["17","18","19","21"],a:2},
+ {t:"주사위는 마주 보는 면의 합이 7이에요. 위가 2, 앞이 1, 오른쪽이 3인 주사위를 앞쪽으로 한 번 굴리면 위에 오는 숫자는?",o:["1","3","5","6"],a:3},
+ {t:"'곡해하다'의 뜻으로 가장 알맞은 것은?",o:["사실과 다르게 잘못 이해하다","노래를 지어 부르다","깊이 뉘우치다","굽은 것을 곧게 펴다"],a:0},
+ {t:"정사각형 종이를 반으로 세 번 접었다(8겹). 접힌 종이의 한가운데에 구멍을 하나 뚫고 펼치면 구멍은 몇 개?",o:["3개","4개","6개","8개"],a:3},
+ {t:"다음에 올 숫자는?\n2, 3, 7, 16, 32, ?",o:["48","57","64","50"],a:1}];
+
+// 쌍둥이 문항: 같은 영역·형식·난이도. 매 검사마다 문항별로 원본/쌍둥이 중 하나를 뽑음
+const Q0 = Q.map(q=>({...q})); let VAR = Q.map(()=>0);
+function applyVar(v){ VAR = (Array.isArray(v)&&v.length===Q.length) ? v : Q.map(()=>0); Q0.forEach((b,i)=>{ Q[i] = (VAR[i]&&ALT[i]) ? {...b, ...ALT[i]} : {...b}; }); }
+function shuf(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function mixOrder(ix){ // 단계(p) 안에서만 섞고, 두뇌 문제는 난이도 순서 유지(같은 난이도끼리만 섞음)
+  const out=[]; [0,1,2,3].forEach(p=>{ const g=ix.filter(i=>Q[i].p===p);
+    if(p<3) out.push(...shuf(g));
+    else { out.push(...g.filter(i=>!Q[i].lv)); [1,2,3].forEach(l=>out.push(...shuf(g.filter(i=>Q[i].lv===l)))); } }); return out; }
+function mixQuick(){ const lik=QUICK.filter(i=>!Q[i].o&&!Q[i].x), sjt=QUICK.filter(i=>Q[i].o&&!Q[i].lv), rt=QUICK.filter(i=>Q[i].x);
+  return shuf(lik).concat(shuf(sjt), rt, ...[1,2,3].map(l=>shuf(QUICK.filter(i=>Q[i].lv===l)))); }
 const PARTS = [
  {n:"나의 일상",d:"평소 모습을 떠올리며 솔직하게 골라 주세요. 상황 문제와 단어 퍼즐도 섞여 있어요."},
  {n:"나의 습관",d:"생각하고 움직이는 방식에 대한 질문이에요. 상황 판단 문제도 있어요."},
@@ -427,10 +503,11 @@ function progTxt(){ // 남은 비율 표시
   if(MODE==="quick") return `${qi+1} / ${ORD.length} · ${Math.round((ORD.length-qi)/ORD.length*100)}% 남음`;
   const doneN = Q.length-ORD.length+qi; return `전체 ${doneN+1} / ${Q.length} · ${Math.round((Q.length-doneN)/Q.length*100)}% 남음`; }
 function stageOf(i){ return MODE==="quick" ? (Q[i].o||Q[i].x ? 1 : 0) : Q[i].p; }
-function saveProg(){ try{localStorage.setItem("prog", JSON.stringify({ans, qi, partShown, MODE, ORD}));}catch(e){} }
+function saveProg(){ try{localStorage.setItem("prog", JSON.stringify({ans, qi, partShown, MODE, ORD, VAR}));}catch(e){} }
 function startRun(mode, keep){
   MODE = mode; if(!keep) ans.fill(null);
-  ORD = mode==="quick" ? QUICK.slice() : Q.map((q,i)=>i).filter(i=>ans[i]==null);
+  if(!keep) applyVar(Q.map((_,i)=>ALT[i]&&Math.random()<.5?1:0));
+  ORD = mode==="quick" ? mixQuick() : mixOrder(Q.map((q,i)=>i).filter(i=>ans[i]==null));
   qi = 0; partShown = stageOf(ORD[0]); show("s-q"); renderQ();
 }
 function renderQ(){
@@ -534,8 +611,8 @@ function finish(){
 }
 function showBridge(done){
   track("bridge"); const left = Q.length-done, pct = Math.round(left/Q.length*100);
-  R = {sc: score(), ev: evidence(), cons: consistency(), n: NICK, mode: "quick", ans: ans.slice()}; R.ty = typeOf(R.sc, "quick");
-  try{localStorage.setItem("lastResult", JSON.stringify(R)); localStorage.setItem("prog", JSON.stringify({ans, qi:0, partShown:0, MODE:"full", ORD:Q.map((q,i)=>i).filter(i=>ans[i]==null)}));}catch(e){}
+  R = {sc: score(), ev: evidence(), cons: consistency(), n: NICK, mode: "quick", ans: ans.slice(), VAR: VAR.slice()}; R.ty = typeOf(R.sc, "quick");
+  try{localStorage.setItem("lastResult", JSON.stringify(R)); localStorage.setItem("prog", JSON.stringify({ans, qi:0, partShown:0, MODE:"full", ORD:mixOrder(Q.map((q,i)=>i).filter(i=>ans[i]==null)), VAR}));}catch(e){}
   $("bN").textContent = `${done}/${Q.length}`;
   $("bBar").style.width = (done/Q.length*100)+"%";
   $("bT").textContent = `정밀검사까지 ${pct}% 남았어요`;
@@ -547,7 +624,7 @@ $("bSkip").onclick = ()=>{ track("bridge_skip"); analyze(); };
 function analyze(){
   const sc = score(), done = ans.filter(v=>v!=null).length;
   const mode = done>=Q.length ? "full" : "quick";
-  R = {sc, ty: typeOf(sc, mode), ev: evidence(), cons: consistency(), n: NICK, mode, ans: ans.slice()};
+  R = {sc, ty: typeOf(sc, mode), ev: evidence(), cons: consistency(), n: NICK, mode, ans: ans.slice(), VAR: VAR.slice()}; pushHist();
   try{localStorage.setItem("lastResult", JSON.stringify(R));}catch(e){}
   track(R.mode==="full" ? "complete" : "complete_quick"); show("s-load"); $("loadCh").innerHTML = charSVG("all",110);
   $("alH").textContent = `${done}개 응답을 분석하고 있어요`;
@@ -588,6 +665,8 @@ function showResult(){
   const A = adj(R.sc,R.mode), SC = dispSc(R.sc,R.mode);
   const order = A.map((v,i)=>[SC[i],i,v]).sort((a,b)=>b[2]-a[2]), top3 = order.slice(0,3).map(x=>x[1]);
   $("radar").innerHTML = radarSVG(SC, top3);
+  $("top3").innerHTML = order.slice(0,3).map(([v,i],r)=>`<div class="t3"><span class="r">${r+1}</span><span class="nm">${D[i].e} ${D[i].n}<br><span class="band" style="background:${band(v)[1]}1A;color:${band(v)[1]};margin:0">${band(v)[0]}</span></span><span class="v" style="color:${D[i].c}">${v}</span></div>`).join("");
+  renderGrow(); $("more").style.display="none"; $("moreBtn").style.display="block";
   $("bars").innerHTML = order.map(([v,i],r)=>{ const b=band(v), lk=r>2&&!OPEN;
     return `<div class="sb${lk?" lock":""}"><b>${D[i].e} ${D[i].n}</b><div class="tr"><i style="width:${v}%;background:${D[i].c}"></i></div><em>${lk?"??":v}</em></div>`
       + (!lk ? `<div class="ev"><span class="band" style="background:${b[1]}1A;color:${b[1]};margin:0 6px 0 0">${b[0]}</span>${R.ev?`자기 응답 ${R.ev[i].self}/5 · ${R.ev[i].perf}`:""}</div>` : "");
@@ -604,7 +683,7 @@ function showResult(){
     const ov=$("pw").querySelector(".ov"); if(ov) ov.style.display="none";
     if(PREVIEW) $("rh").insertAdjacentHTML("afterbegin",'<div class="cons" style="background:#1D1B2F;color:#fff;margin:0 0 8px">대표 미리보기 · 통계 미기록</div>'); }
   document.body.classList.toggle("ads", !!CONFIG.ads);
-  show("s-res"); track("result_"+R.ty);
+  show("s-res"); initSlides(); track("result_"+R.ty);
 }
 $("buy").onclick = ()=>{ track("pay_click"); toast("곧 오픈해요! 관심 가져 주셔서 고마워요 🙌"); };
 
@@ -634,6 +713,34 @@ function showCompat(){
   show("s-cp"); track("compat_done");
 }
 $("toMine").onclick = ()=>{ inviter=null; history.replaceState(null,"",location.pathname); showResult(); };
+
+// ===== 결과 슬라이드 =====
+let slMax=0; const slW=()=>$("slides").clientWidth+12, slK=()=>Math.round($("slides").scrollLeft/slW());
+function slUpd(){ const n=$("slides").children.length, k=slK(); $("slN").textContent=`${k+1} / ${n}`;
+  [...$("slBar").children].forEach((x,j)=>x.classList.toggle("on",j<=k)); $("slPrev").style.visibility=k?"visible":"hidden";
+  $("slNext").textContent = k===n-1 ? "전체 리포트 ▼" : "다음 ›"; if(k>slMax){ slMax=k; track("slide_"+(k+1)); } }
+function initSlides(){ const el=$("slides"); $("slBar").innerHTML=[...el.children].map(()=>"<i></i>").join(""); el.scrollLeft=0; slMax=0; slUpd(); }
+$("slides").addEventListener("scroll",()=>{ clearTimeout(window._slT); window._slT=setTimeout(slUpd,60); });
+$("slNext").onclick=()=>{ const n=$("slides").children.length, k=slK(); if(k>=n-1) return openMore(); $("slides").scrollTo({left:(k+1)*slW(),behavior:"smooth"}); };
+$("slPrev").onclick=()=>{ const k=slK(); if(k) $("slides").scrollTo({left:(k-1)*slW(),behavior:"smooth"}); };
+function openMore(){ $("more").style.display="block"; $("moreBtn").style.display="none"; track("more_open"); $("more").scrollIntoView({behavior:"smooth"}); }
+$("moreBtn").onclick=openMore;
+
+// ===== 성장 그래프 (같은 기기 기록, 서버 저장 없음) =====
+function hist(){ try{ const h=JSON.parse(localStorage.getItem("hist")); return Array.isArray(h)?h.filter(x=>x&&Array.isArray(x.ds)&&x.ds.length===8):[]; }catch(e){ return []; } }
+function pushHist(){ const h=hist(), e={t:Date.now(), ds:dispSc(R.sc,R.mode), ty:R.ty, m:R.mode};
+  if(h.length && e.t-h[h.length-1].t < 3600e3) h[h.length-1]=e; else h.push(e); // 1시간 안 재검사(빠른→정밀)는 같은 회차로
+  try{ localStorage.setItem("hist", JSON.stringify(h.slice(-12))); }catch(err){} }
+function renderGrow(){ const h=hist(), md=x=>{const d=new Date(x.t); return `${d.getMonth()+1}/${d.getDate()}`;};
+  if(h.length<2){ $("grow").innerHTML=`<p style="font-size:15px">오늘이 <b>첫 기록</b>이에요 🌱</p><p class="m" style="font-size:14px">이 기기에서 다시 테스트하면 회차별로 8가지 재능이 어떻게 변했는지 그래프로 보여 드려요. 한 달 뒤 다시 해 보세요!</p><p class="fine">기록은 이 기기 브라우저에만 저장돼요.</p>`; return; }
+  const W=320,H=170,P=18, n=h.length, x=k=>P+(n===1?0:k*(W-2*P)/(n-1)), y=v=>H-14-(v-20)/80*(H-30);
+  let g=[0.25,0.5,0.75,1].map(f=>`<line x1="${P}" x2="${W-P}" y1="${y(20+80*f)}" y2="${y(20+80*f)}" stroke="#EEE"/>`).join("");
+  D.forEach((d,i)=>{ g+=`<polyline fill="none" stroke="${d.c}" stroke-width="2.5" points="${h.map((e,k)=>x(k)+","+y(e.ds[i])).join(" ")}"/>`+h.map((e,k)=>`<circle cx="${x(k)}" cy="${y(e.ds[i])}" r="3" fill="${d.c}"/>`).join(""); });
+  g+=h.map((e,k)=>`<text x="${x(k)}" y="${H}" font-size="10" text-anchor="middle" fill="#888">${md(e)}${e.m==="quick"?"⚡":""}</text>`).join("");
+  const a=h[n-2].ds, b=h[n-1].ds, dl=D.map((d,i)=>[b[i]-a[i],i]).sort((p,q)=>q[0]-p[0]);
+  $("grow").innerHTML=`<svg viewBox="0 0 ${W} ${H+4}" width="100%">${g}</svg><p class="m" style="font-size:13px;margin:6px 0">지난번(${md(h[n-2])}) → 이번 변화</p>`+
+    dl.map(([v,i])=>`<div style="display:flex;justify-content:space-between;font-size:14px;margin:3px 0"><span>${D[i].e} ${D[i].n}</span><span>${a[i]} → <b>${b[i]}</b> <b style="color:${v>0?"#1D9E8C":v<0?"#D9472B":"#888"}">${v>0?"+":""}${v}</b></span></div>`).join("")+
+    `<p class="fine">⚡ = 빠른 모드(오차가 더 커요). 기록은 이 기기 브라우저에만 저장돼요.</p>`; }
 
 // ===== 공유 (카톡·문자 = 휴대폰 공유창, 미지원 시 링크 복사) =====
 function shareData(){ const n = ($("nick").value.trim() || R.n || "").slice(0,10);
@@ -718,7 +825,7 @@ function nickUI(){ const ok=!!$("nm").value.trim(); $("go").classList.toggle("of
 $("nm").addEventListener("input", nickUI);
 $("go").onclick = ()=>{ if(!needNick()) return; track("start"); startRun("quick"); };
 $("goFull").onclick = ()=>{ if(!needNick()) return; track("start_full"); startRun("full"); };
-$("goMore").onclick = ()=>{ track("more_full"); if(R && R.ans) for(let i=0;i<Q.length;i++) ans[i]=R.ans[i]; NICK = R.n||NICK; startRun("full", true); };
+$("goMore").onclick = ()=>{ track("more_full"); if(R && R.ans){ applyVar(R.VAR); for(let i=0;i<Q.length;i++) ans[i]=R.ans[i]; } NICK = R.n||NICK; startRun("full", true); };
 $("retry").onclick = ()=>{ inviter=null; history.replaceState(null,"",location.pathname); show("s-start"); };
 (function(){
   const m = location.hash.match(/#f=([A-Za-z0-9+/]+)/);
@@ -737,7 +844,7 @@ $("retry").onclick = ()=>{ inviter=null; history.replaceState(null,"",location.p
   $("again").innerHTML=h;
   if(NICK) $("nm").value = NICK; nickUI();
   if(prog) $("resume").onclick=()=>{ if(!NICK && !needNick()) return; track("resume"); for(let i=0;i<Q.length;i++) ans[i]=prog.ans[i];
-    MODE = prog.MODE||"full"; ORD = Array.isArray(prog.ORD)&&prog.ORD.length ? prog.ORD : Q.map((q,i)=>i);
+    applyVar(prog.VAR); MODE = prog.MODE||"full"; ORD = Array.isArray(prog.ORD)&&prog.ORD.length ? prog.ORD : Q.map((q,i)=>i);
     qi = ORD.findIndex(i=>ans[i]==null); if(qi<0) return finish();
     partShown = Math.max(prog.partShown||0, stageOf(ORD[qi])); show("s-q"); renderQ(); };
   if(last && !inviter) $("lastBtn").onclick=()=>{ track("last_view"); R=last; showResult(); };
