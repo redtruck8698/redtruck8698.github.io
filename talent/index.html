@@ -26,6 +26,7 @@ p.m{color:var(--mut);font-size:15px}
 .btn{display:block;width:100%;border:0;border-radius:14px;padding:17px;font:inherit;font-size:17px;font-weight:700;background:var(--p);color:#fff;cursor:pointer;margin-top:12px}
 .btn.s{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
 .btn.off{opacity:.4}
+.intro{text-align:center;padding:18px 0 4px}.intro .k{font-size:22px;font-weight:900}.intro p{color:var(--mut);margin:6px 0 0}.concl{text-align:center;font-size:18px;font-weight:900;margin:34px 0 4px}
 .slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.slides::-webkit-scrollbar{display:none}
 .sl{flex:0 0 100%;scroll-snap-align:center;min-height:470px;display:flex;flex-direction:column}.sl>.card,.sl>.rh{flex:1;margin-top:8px}
 .slk{font-size:11px;font-weight:900;letter-spacing:2px;color:var(--p);margin-bottom:4px}
@@ -149,19 +150,18 @@ label.ck input{margin-top:4px;width:18px;height:18px;flex:none}
 
 <!-- 결과 -->
 <section class="scr" id="s-res">
-  <div class="sl-top"><span id="slN">1 / 7</span><div class="sl-bar" id="slBar"></div></div>
-  <div class="slides" id="slides">
-  <div class="sl"><div class="rh" id="rh"></div></div>
-  <div class="sl"><div class="card"><div class="slk">STORY</div><h2>나의 이야기</h2><p id="story" style="font-size:15.5px"></p></div></div>
-  <div class="sl"><div class="card"><div class="slk">SHAPE</div><h2>나의 재능 팔각형</h2><p class="m" id="radarNote">8가지 재능의 모양이에요. 점수는 상위 3개만 공개돼요.</p><div id="radar" style="display:flex;justify-content:center;margin:6px 0 4px"></div></div></div>
-  <div class="sl"><div class="card"><div class="slk">TOP 3</div><h2>나의 강점 TOP 3</h2><div id="top3"></div><ul class="l" id="str"></ul></div></div>
-  <div class="sl"><div class="card"><div class="slk">CHARACTER</div><h2>이 유형의 특징</h2><p class="m" id="hab" style="font-size:14.5px"></p><div class="re" id="ref"></div><div class="duo2" id="bw"></div></div></div>
-  <div class="sl"><div class="card"><div class="slk">GROWTH</div><h2>나의 성장 그래프</h2><div id="grow"></div></div></div>
-  <div class="sl"><div class="card shc" id="shareCard"><div class="slk">SHARE</div><h2>친구는 무슨 유형일까?</h2><p class="m" style="font-size:14.5px">링크를 보내면 친구가 3분 테스트 후 둘의 궁합을 바로 볼 수 있어요.</p><button class="btn" id="shMain" style="margin-top:0">📤 친구에게 공유하기</button>
+  <div class="intro" id="resIntro"></div>
+  <div class="card"><h2>나의 이야기</h2><p id="story" style="font-size:15.5px"></p></div>
+  <div class="card"><h2>이 유형의 특징</h2><p class="m" id="hab" style="font-size:14.5px"></p><div class="re" id="ref"></div><div class="duo2" id="bw"></div></div>
+  <div class="card"><h2>나의 강점 TOP 3</h2><div id="top3"></div><ul class="l" id="str"></ul></div>
+  <div class="card"><h2>나의 성장 그래프</h2><div id="grow"></div></div>
+  <div class="concl">그래서, 당신의 대표 재능 유형은 👇</div>
+  <div class="rh" id="rh"></div>
+  <div class="card"><h2>나의 재능 팔각형</h2><p class="m" id="radarNote">8가지 재능의 모양이에요. 점수는 상위 3개만 공개돼요.</p><div id="radar" style="display:flex;justify-content:center;margin:6px 0 4px"></div></div>
+  <div class="card shc" id="shareCard"><h2>친구는 무슨 유형일까?</h2><button class="btn" id="shMain" style="margin-top:0">📤 친구에게 공유하기</button>
     <div class="ics"><button class="ic" id="shKakao" style="background:#FEE500;color:#191919">카톡</button><button class="ic" id="mkcard" style="background:linear-gradient(135deg,#F58529,#DD2A7B,#8134AF)">인스타</button><button class="ic" id="shSms" style="background:#34C759">문자</button><button class="ic" id="shCopy" style="background:#1D1B2F">링크</button></div>
-    <p class="fine" style="margin-top:8px;text-align:center">친구가 링크로 테스트하면 둘의 궁합이 바로 나와요</p><img id="cardPrev" alt="결과 카드 미리보기"></div></div>
-  </div>
-  <div class="sl-nav"><button class="btn s" id="slPrev">‹ 이전</button><button class="btn" id="slNext">다음 ›</button></div>
+    <p class="fine" style="margin-top:8px;text-align:center">친구가 링크로 테스트하면 둘의 궁합이 바로 나와요</p><img id="cardPrev" alt="결과 카드 미리보기"></div>
+
   <div class="card" id="upsell" style="display:none;background:#ECE9FF"><b>빠른 결과예요 ⚡ <span id="upPct"></span></b><p class="m" style="font-size:14px;margin:4px 0 10px">남은 31문항(약 6분)을 이어서 하면 거꾸로 묻는 확인 문항과 어려운 두뇌 문제까지 반영된 정밀 결과가 나와요.</p><button class="btn" id="goMore">정밀 모드로 이어서 하기</button></div>
   <div class="card mailc" id="mailCard"><h2>📬 한 달 뒤, 나는 달라졌을까?</h2><p style="font-size:14.5px;margin:4px 0 0">한 달 뒤 다시 해 보라고 <b>'변화 리포트' 알림 메일</b>을 딱 1번 보내 드려요. 신청은 자유이고, 안 해도 모든 기능을 쓸 수 있어요.</p>
     <form id="mail"><div class="row"><input type="email" id="em" placeholder="이메일 주소" autocomplete="email"><button class="btn" type="submit" id="mailBtn">알림 받기</button></div>
@@ -666,6 +666,7 @@ function showResult(){
   const order = A.map((v,i)=>[SC[i],i,v]).sort((a,b)=>b[2]-a[2]), top3 = order.slice(0,3).map(x=>x[1]);
   $("radar").innerHTML = radarSVG(SC, top3);
   $("top3").innerHTML = order.slice(0,3).map(([v,i],r)=>`<div class="t3"><span class="r">${r+1}</span><span class="nm">${D[i].e} ${D[i].n}<br><span class="band" style="background:${band(v)[1]}1A;color:${band(v)[1]};margin:0">${band(v)[0]}</span></span><span class="v" style="color:${D[i].c}">${v}</span></div>`).join("");
+  $("resIntro").innerHTML = `<div class="k">${R.n?esc(R.n)+"님의":"나의"} 결과가 나왔어요</div><p>먼저, 당신의 이야기부터 들려 드릴게요 👇</p>`;
   renderGrow(); $("more").style.display="none"; $("moreBtn").style.display="block";
   $("bars").innerHTML = order.map(([v,i],r)=>{ const b=band(v), lk=r>2&&!OPEN;
     return `<div class="sb${lk?" lock":""}"><b>${D[i].e} ${D[i].n}</b><div class="tr"><i style="width:${v}%;background:${D[i].c}"></i></div><em>${lk?"??":v}</em></div>`
@@ -683,7 +684,7 @@ function showResult(){
     const ov=$("pw").querySelector(".ov"); if(ov) ov.style.display="none";
     if(PREVIEW) $("rh").insertAdjacentHTML("afterbegin",'<div class="cons" style="background:#1D1B2F;color:#fff;margin:0 0 8px">대표 미리보기 · 통계 미기록</div>'); }
   document.body.classList.toggle("ads", !!CONFIG.ads);
-  show("s-res"); initSlides(); track("result_"+R.ty);
+  show("s-res"); track("result_"+R.ty);
 }
 $("buy").onclick = ()=>{ track("pay_click"); toast("곧 오픈해요! 관심 가져 주셔서 고마워요 🙌"); };
 
@@ -714,18 +715,8 @@ function showCompat(){
 }
 $("toMine").onclick = ()=>{ inviter=null; history.replaceState(null,"",location.pathname); showResult(); };
 
-// ===== 결과 슬라이드 =====
-let slMax=0; const slW=()=>$("slides").clientWidth+12, slK=()=>Math.round($("slides").scrollLeft/slW());
-function slUpd(){ const n=$("slides").children.length, k=slK(); $("slN").textContent=`${k+1} / ${n}`;
-  [...$("slBar").children].forEach((x,j)=>x.classList.toggle("on",j<=k)); $("slPrev").style.visibility=k?"visible":"hidden";
-  $("slNext").textContent = k===n-1 ? "전체 리포트 ▼" : "다음 ›"; if(k>slMax){ slMax=k; track("slide_"+(k+1)); } }
-function initSlides(){ const el=$("slides"); $("slBar").innerHTML=[...el.children].map(()=>"<i></i>").join(""); el.scrollLeft=0; slMax=0; slUpd(); }
-$("slides").addEventListener("scroll",()=>{ clearTimeout(window._slT); window._slT=setTimeout(slUpd,60); });
-$("slNext").onclick=()=>{ const n=$("slides").children.length, k=slK(); if(k>=n-1) return openMore(); $("slides").scrollTo({left:(k+1)*slW(),behavior:"smooth"}); };
-$("slPrev").onclick=()=>{ const k=slK(); if(k) $("slides").scrollTo({left:(k-1)*slW(),behavior:"smooth"}); };
 function openMore(){ $("more").style.display="block"; $("moreBtn").style.display="none"; track("more_open"); $("more").scrollIntoView({behavior:"smooth"}); }
 $("moreBtn").onclick=openMore;
-
 // ===== 성장 그래프 (같은 기기 기록, 서버 저장 없음) =====
 function hist(){ try{ const h=JSON.parse(localStorage.getItem("hist")); return Array.isArray(h)?h.filter(x=>x&&Array.isArray(x.ds)&&x.ds.length===8):[]; }catch(e){ return []; } }
 function pushHist(){ const h=hist(), e={t:Date.now(), ds:dispSc(R.sc,R.mode), ty:R.ty, m:R.mode};
