@@ -26,7 +26,7 @@ p.m{color:var(--mut);font-size:15px}
 .btn{display:block;width:100%;border:0;border-radius:14px;padding:17px;font:inherit;font-size:17px;font-weight:700;background:var(--p);color:#fff;cursor:pointer;margin-top:12px}
 .btn.s{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
 .btn.off{opacity:.4}
-.shc{border:2px solid var(--p)}.shg{display:flex;gap:8px;margin-top:10px}.shb{flex:1;border:0;border-radius:14px;padding:12px 4px;font:inherit;font-size:13.5px;font-weight:700;line-height:1.3;cursor:pointer}.shb span{display:block;font-size:24px;margin-bottom:4px}
+.shc{border:2px solid var(--p)}.ics{display:flex;justify-content:center;gap:14px;margin-top:12px}.ic{width:46px;height:46px;border-radius:50%;border:0;color:#fff;font:inherit;font-size:11.5px;font-weight:700;cursor:pointer;padding:0}.shg{display:flex;gap:8px;margin-top:10px}.shb{flex:1;border:0;border-radius:14px;padding:12px 4px;font:inherit;font-size:13.5px;font-weight:700;line-height:1.3;cursor:pointer}.shb span{display:block;font-size:24px;margin-bottom:4px}
 .shb.kk{background:#FEE500;color:#191919}.shb.ig{background:linear-gradient(135deg,#F58529,#DD2A7B,#8134AF);color:#fff}.shb.ln{background:#1D1B2F;color:#fff}
 .fab{position:fixed;right:16px;bottom:20px;z-index:8;border:0;border-radius:30px;padding:13px 18px;font:inherit;font-weight:700;font-size:15px;background:var(--p);color:#fff;box-shadow:0 6px 18px rgba(60,40,160,.35);display:none;cursor:pointer}
 .card.mailc{background:linear-gradient(135deg,#5B4BDB,#8E6CF0);color:#fff;border:0}
@@ -141,13 +141,12 @@ label.ck input{margin-top:4px;width:18px;height:18px;flex:none}
   <ul class="al" id="al"></ul>
 </section>
 
-<button class="fab" id="fab">📤 결과 공유</button>
 <!-- 결과 -->
 <section class="scr" id="s-res">
   <div class="rh" id="rh"></div>
-  <div class="card shc" id="shareCard"><h2>📣 내 결과 자랑하기</h2>
-    <div class="shg"><button class="shb kk" id="shKakao"><span>💬</span>카톡·문자로<br>보내기</button><button class="shb ig" id="mkcard"><span>📸</span>인스타 스토리<br>카드</button><button class="shb ln" id="shCopy"><span>🔗</span>링크<br>복사</button></div>
-    <p class="fine" style="margin-top:8px">링크를 받은 친구가 테스트를 하면 둘의 궁합이 바로 나와요.</p><img id="cardPrev" alt="결과 카드 미리보기"></div>
+  <div class="card shc" id="shareCard"><button class="btn" id="shMain" style="margin-top:0">📤 친구에게 공유하기</button>
+    <div class="ics"><button class="ic" id="shKakao" style="background:#FEE500;color:#191919">카톡</button><button class="ic" id="mkcard" style="background:linear-gradient(135deg,#F58529,#DD2A7B,#8134AF)">인스타</button><button class="ic" id="shSms" style="background:#34C759">문자</button><button class="ic" id="shCopy" style="background:#1D1B2F">링크</button></div>
+    <p class="fine" style="margin-top:8px;text-align:center">친구가 링크로 테스트하면 둘의 궁합이 바로 나와요</p><img id="cardPrev" alt="결과 카드 미리보기"></div>
   <div class="card" id="upsell" style="display:none;background:#ECE9FF"><b>빠른 결과예요 ⚡ <span id="upPct"></span></b><p class="m" style="font-size:14px;margin:4px 0 10px">남은 31문항(약 6분)을 이어서 하면 거꾸로 묻는 확인 문항과 어려운 두뇌 문제까지 반영된 정밀 결과가 나와요.</p><button class="btn" id="goMore">정밀 모드로 이어서 하기</button></div>
   <div class="card"><h2>나의 이야기</h2><p id="story" style="font-size:15.5px"></p></div>
   <div class="card"><h2>나의 재능 팔각형</h2><p class="m" id="radarNote">8가지 재능의 모양이에요. 점수는 상위 3개만 공개돼요.</p><div id="radar" style="display:flex;justify-content:center;margin:6px 0 4px"></div><div id="bars"></div></div>
@@ -407,7 +406,7 @@ let NICK = ""; try{ NICK = localStorage.getItem("nick")||""; }catch(e){}
 const esc = x => String(x).replace(/[<>&"]/g, c=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"})[c]);
 const PREVIEW = new URLSearchParams(location.search).get("preview")==="e6d9cc0b"; // 대표 확인용: 잠금 해제·통계 미기록
 let ans = new Array(Q.length).fill(null), qi = 0, R = null, inviter = null;
-function show(id){document.querySelectorAll(".scr").forEach(s=>s.classList.toggle("on", s.id===id)); scrollTo(0,0); const f=document.getElementById("fab"); if(f) f.style.display = id==="s-res" ? "block" : "none";}
+function show(id){document.querySelectorAll(".scr").forEach(s=>s.classList.toggle("on", s.id===id)); scrollTo(0,0);}
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),2200);}
 function track(ev){
   if(PREVIEW) return;
@@ -644,8 +643,9 @@ async function shareLink(src){ const {url,text}=shareData(); track("share_"+src)
   if(navigator.share){ try{ await navigator.share({title:"재능 궁합 테스트", text, url}); track("share_done"); return; }catch(e){ if(e && e.name==="AbortError") return; } }
   copyLink(); }
 $("shKakao").onclick = ()=>shareLink("kakao");
+$("shSms").onclick = ()=>shareLink("sms");
+$("shMain").onclick = ()=>shareLink("main");
 $("shCopy").onclick = ()=>{ track("share_copy"); copyLink(); };
-$("fab").onclick = ()=>shareLink("fab");
 // ===== 초대 링크 =====
 $("invite").onclick = ()=>{ track("invite"); shareLink("invite"); };
 
