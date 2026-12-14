@@ -718,10 +718,11 @@ $("toMine").onclick = ()=>{ inviter=null; history.replaceState(null,"",location.
 function openMore(){ $("more").style.display="block"; $("moreBtn").style.display="none"; track("more_open"); $("more").scrollIntoView({behavior:"smooth"}); }
 $("moreBtn").onclick=openMore;
 // ===== 성장 그래프 (같은 기기 기록, 서버 저장 없음) =====
-function hist(){ try{ const h=JSON.parse(localStorage.getItem("hist")); return Array.isArray(h)?h.filter(x=>x&&Array.isArray(x.ds)&&x.ds.length===8):[]; }catch(e){ return []; } }
+const HK = ()=> PREVIEW ? "hist_pv" : "hist";
+function hist(){ try{ const h=JSON.parse(localStorage.getItem(HK())); return Array.isArray(h)?h.filter(x=>x&&Array.isArray(x.ds)&&x.ds.length===8):[]; }catch(e){ return []; } }
 function pushHist(){ const h=hist(), e={t:Date.now(), ds:dispSc(R.sc,R.mode), ty:R.ty, m:R.mode};
   if(h.length && e.t-h[h.length-1].t < 3600e3) h[h.length-1]=e; else h.push(e); // 1시간 안 재검사(빠른→정밀)는 같은 회차로
-  try{ localStorage.setItem("hist", JSON.stringify(h.slice(-12))); }catch(err){} }
+  try{ localStorage.setItem(HK(), JSON.stringify(h.slice(-12))); }catch(err){} }
 function renderGrow(){ const h=hist(), md=x=>{const d=new Date(x.t); return `${d.getMonth()+1}/${d.getDate()}`;};
   if(h.length<2){ $("grow").innerHTML=`<p style="font-size:15px">오늘이 <b>첫 기록</b>이에요 🌱</p><p class="m" style="font-size:14px">이 기기에서 다시 테스트하면 회차별로 8가지 재능이 어떻게 변했는지 그래프로 보여 드려요. 한 달 뒤 다시 해 보세요!</p><p class="fine">기록은 이 기기 브라우저에만 저장돼요.</p>`; return; }
   const W=320,H=170,P=18, n=h.length, x=k=>P+(n===1?0:k*(W-2*P)/(n-1)), y=v=>H-14-(v-20)/80*(H-30);
@@ -840,5 +841,57 @@ $("retry").onclick = ()=>{ inviter=null; history.replaceState(null,"",location.p
     partShown = Math.max(prog.partShown||0, stageOf(ORD[qi])); show("s-q"); renderQ(); };
   if(last && !inviter) $("lastBtn").onclick=()=>{ track("last_view"); R=last; showResult(); };
 })();
+
+// ===== 관리자 창 (?preview=e6d9cc0b 일 때만, 통계 미기록) =====
+if(PREVIEW){
+  const css=document.createElement("style"); css.textContent=`#admBtn{position:fixed;left:12px;bottom:12px;z-index:20;border:0;border-radius:22px;padding:10px 14px;background:#1D1B2F;color:#fff;font:inherit;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+  #adm{position:fixed;inset:0;z-index:21;background:rgba(20,18,40,.55);display:none;overflow:auto}#adm .pn{background:#fff;max-width:460px;margin:20px auto;border-radius:18px;padding:18px}
+  #adm h3{margin:14px 0 6px;font-size:15px}#adm .g{display:flex;flex-wrap:wrap;gap:6px}#adm .g button{border:1.5px solid var(--line);background:#F7F6FF;border-radius:10px;padding:8px 10px;font:inherit;font-size:13.5px;cursor:pointer}
+  #adm table{font-size:12.5px;border-collapse:collapse;width:100%}#adm td{border-bottom:1px solid #eee;padding:4px;vertical-align:top}`;
+  document.head.appendChild(css);
+  const pn=document.createElement("div"); pn.id="adm"; pn.innerHTML=`<div class="pn"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:18px">⚙️ 관리자 창</b><button id="admX" style="border:0;background:none;font-size:22px">✕</button></div>
+  <p class="fine">이 화면에서 한 일은 통계에 남지 않고, 성장 기록도 미리보기 전용 공간에 따로 저장돼요.</p>
+  <h3>유형별 결과 바로 보기</h3><div class="g" id="admTy"></div>
+  <div class="g" style="margin-top:6px"><label style="font-size:13.5px"><input type="radio" name="admM" value="full" checked> 정밀 결과</label><label style="font-size:13.5px"><input type="radio" name="admM" value="quick"> 빠른 결과</label></div>
+  <h3>무작위 응답 결과</h3><div class="g"><button data-a="rq">빠른 19문항 무작위</button><button data-a="rf">정밀 50문항 무작위</button></div>
+  <h3>화면 바로가기</h3><div class="g"><button data-a="start">시작</button><button data-a="q1">빠른 첫 문항</button><button data-a="q4">정밀 두뇌 문제</button><button data-a="rt">반응 속도 과제</button><button data-a="bridge">19문항 완료 화면</button><button data-a="load">분석 중</button><button data-a="cp">친구 궁합</button><button data-a="grow">성장 그래프(3회차 예시)</button><button data-a="card">인스타 스토리 카드</button><button data-a="pp">개인정보처리방침</button></div>
+  <h3>문항 전체 보기 (원본 / 쌍둥이)</h3><div class="g"><button data-a="qs">문항표 열기</button></div><div id="admQs"></div>
+  <h3>지표</h3><div class="g"><a href="https://redtruck8698.goatcounter.com" target="_blank" rel="noopener" style="font-size:14px">GoatCounter 대시보드 열기 (로그인 필요)</a></div>
+  <h3>초기화</h3><div class="g"><button data-a="reset">미리보기 기록 지우기</button></div></div>`;
+  document.body.appendChild(pn);
+  const b=document.createElement("button"); b.id="admBtn"; b.textContent="⚙️ 관리자"; document.body.appendChild(b);
+  const open=v=>{ pn.style.display=v?"block":"none"; };
+  b.onclick=()=>open(true); $("admX").onclick=()=>open(false); pn.onclick=e=>{ if(e.target===pn) open(false); };
+  const md=()=>document.querySelector('input[name="admM"]:checked').value;
+  const fillAns=(mode,fn)=>{ applyVar(Q.map((_,i)=>ALT[i]&&Math.random()<.5?1:0)); ans.fill(null); const ix = mode==="quick"?QUICK:Q.map((q,i)=>i);
+    ix.forEach(i=>{ const q=Q[i]; ans[i]=fn(q); }); MODE=mode; ORD = mode==="quick"?mixQuick():mixOrder(Q.map((q,i)=>i)); };
+  const rnd=q=> q.x? 250+Math.random()*400 : q.o? Math.floor(Math.random()*q.o.length) : Math.floor(Math.random()*5);
+  const mk=(mode)=>{ const sc=score(); R={sc, ty:typeOf(sc,mode), ev:evidence(), cons:consistency(), n:NICK||"미리보기", mode, ans:ans.slice(), VAR:VAR.slice()}; };
+  const best=q=> q.x?260 : q.o?(q.w?q.w.indexOf(Math.max(...q.w)):q.a) : (q.r?0:4);
+  const worst=q=> q.x?640 : q.o?(q.w?q.w.indexOf(Math.min(...q.w)):(q.a+1)%q.o.length) : (q.r?4:0);
+  function forType(k,mode){ for(let t=0;t<400;t++){ const di=D.findIndex(d=>d.k===k);
+      fillAns(mode, q=> k==="all" ? (Math.random()<.85?best(q):rnd(q)) : q.d===di ? best(q) : (Math.random()<.5?rnd(q):worst(q)));
+      mk(mode); if(R.ty===k) return true; } return false; }
+  $("admTy").innerHTML = Object.keys(T).map(k=>`<button data-ty="${k}">${k==="all"?"🌈":D.find(d=>d.k===k).e} ${T[k].n}</button>`).join("");
+  $("admTy").onclick=e=>{ const k=e.target.dataset&&e.target.dataset.ty; if(!k) return; open(false); if(!forType(k,md())) toast("이 조합은 만들지 못했어요. 다시 눌러 주세요"); showResult(); };
+  pn.querySelectorAll("[data-a]").forEach(x=>x.onclick=()=>{ const a=x.dataset.a; if(a!=="qs") open(false);
+    if(a==="rq"||a==="rf"){ const m=a==="rq"?"quick":"full"; fillAns(m,rnd); mk(m); showResult(); }
+    if(a==="start") show("s-start");
+    if(a==="q1"){ NICK=NICK||"미리보기"; startRun("quick"); }
+    if(a==="q4"){ NICK=NICK||"미리보기"; startRun("full"); qi=ORD.findIndex(i=>Q[i].lv); renderQ(); }
+    if(a==="rt"){ NICK=NICK||"미리보기"; startRun("quick"); qi=ORD.findIndex(i=>Q[i].x); renderQ(); }
+    if(a==="bridge"){ fillAns("quick",rnd); MODE="quick"; showBridge(ans.filter(v=>v!=null).length); }
+    if(a==="load"){ fillAns("full",rnd); MODE="full"; analyze(); }
+    if(a==="cp"){ fillAns("quick",rnd); mk("quick"); const me=R; fillAns("full",rnd); inviter={n:"친구", sc:score(), m:"full"}; R=me; showCompat(); }
+    if(a==="grow"){ if(!R){ fillAns("full",rnd); mk("full"); } const now=Date.now(), b0=dispSc(R.sc,R.mode);
+      localStorage.setItem("hist_pv", JSON.stringify([60,30,0].map((dd,k)=>({t:now-dd*864e5, ds:b0.map(v=>Math.max(20,Math.min(100,v-(2-k)*(6+Math.round(Math.random()*8))))), ty:R.ty, m:k===2?"quick":"full"}))));
+      showResult(); setTimeout(()=>$("grow").scrollIntoView({behavior:"smooth"}),200); }
+    if(a==="card"){ if(!R){ fillAns("full",rnd); mk("full"); showResult(); } $("mkcard").click(); }
+    if(a==="pp") show("s-pp");
+    if(a==="qs"){ $("admQs").innerHTML=`<table>${Q0.map((q,i)=>{ const al=ALT[i], f=x=>x? `${esc(x.t)}${x.o?`<br><span style="color:#888">${x.o.map((o,k)=>(k===x.a?"✅":"")+esc(o)).join(" / ")}</span>`:""}`:"(쌍둥이 없음)";
+      return `<tr><td>${i+1}<br>${D[q.d].e}${q.r?"<br>역":""}${q.lv?"<br>★"+q.lv:""}${q.qk?"<br>⚡":""}</td><td>${f(q)}</td><td>${f(al)}</td></tr>`; }).join("")}</table>`; }
+    if(a==="reset"){ localStorage.removeItem("hist_pv"); toast("미리보기 성장 기록을 지웠어요"); }
+  });
+}
 </script>
 </body></html>
